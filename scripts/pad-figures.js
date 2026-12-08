@@ -4,7 +4,7 @@ const sharp = require('sharp');
 const path = require('path');
 
 const dir = path.join(__dirname, '..', 'public', 'figures');
-const files = ['ariadne.png', 'dypsi.png', 'geo-expert.png'];
+const files = ['wang2026ultratrace.png', 'ariadne.png', 'dypsi.png', 'geo-expert.png'];
 const MAX_W = 1200;
 const MAX_H = 900;
 

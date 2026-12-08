@@ -1,6 +1,7 @@
 把论文的代表性图片放进这个文件夹即可，文件名需与 publications.bib 中
 figure 字段一致：
 
+  figures/wang2026ultratrace.png <- Ultra-trace Ru-regulated Continuous Proton Transport Channels
   figures/dypsi.png        <- DyPSI (NeurIPS 2026)
   figures/ariadne.png      <- ARIADNE (J. Imaging Inform. Med.)
   figures/geo-expert.png   <- Geo-Expert (ICML 2026 AI4S Workshop)

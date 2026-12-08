@@ -24,9 +24,15 @@ const ME = 'yizhou zhang';
 /** Representative figure for each entry, keyed by bib key
     (kept out of the .bib file, which holds standard BibTeX only). */
 const FIGURES: Record<string, string> = {
+  wang2026ultratrace: 'figures/wang2026ultratrace.png',
   zhang2026dypsi: 'figures/dypsi.png',
   jin2026ariadne: 'figures/ariadne.png',
   guo2026geoexpert: 'figures/geo-expert.png',
+};
+
+/** Number of leading authors sharing first authorship, keyed by bib key. */
+const CO_FIRST: Record<string, number> = {
+  wang2026ultratrace: 2,
 };
 
 type Filter = 'all' | Publication['type'];
@@ -49,16 +55,22 @@ function usePublications() {
   return pubs;
 }
 
-/** Authors with the owner highlighted. */
-function AuthorList({ authors }: { authors: string[] }) {
+/** Authors with the owner highlighted and equal contributions marked. */
+function AuthorList({ pub }: { pub: Publication }) {
+  const { t } = useLang();
+  const coFirstCount = CO_FIRST[pub.key] ?? 0;
   return (
     <p className="pub-authors">
-      {authors.map((a, i) => (
+      {pub.authors.map((a, i) => (
         <span key={i}>
           <span className={a.toLowerCase() === ME ? 'me' : undefined}>{a}</span>
-          {i < authors.length - 1 ? ', ' : ''}
+          {i < coFirstCount && <sup aria-hidden="true">†</sup>}
+          {i < pub.authors.length - 1 ? ', ' : ''}
         </span>
       ))}
+      {coFirstCount > 0 && (
+        <span className="pub-author-note"> († {t.coFirst})</span>
+      )}
     </p>
   );
 }
@@ -187,7 +199,7 @@ function PubEntry({
               <span className="pub-title">{pub.title}</span>
             )}
           </h3>
-          <AuthorList authors={pub.authors} />
+          <AuthorList pub={pub} />
           <div className="pub-actions">
             {pub.url && (
               <a className="pub-link" href={pub.url} target="_blank" rel="noreferrer">

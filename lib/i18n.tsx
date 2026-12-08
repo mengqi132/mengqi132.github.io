@@ -35,6 +35,7 @@ const dict = {
     figureHintPath: 'drop an image at /public',
     statusPublished: 'Published',
     statusAccepted: 'Accepted',
+    coFirst: 'Co-first authors',
     eduTitle: 'Education',
     edu: [
       {
@@ -97,6 +98,7 @@ const dict = {
     figureHintPath: '将图片放入 /public',
     statusPublished: '已发表',
     statusAccepted: '已录用',
+    coFirst: '共同第一作者',
     eduTitle: '教育经历',
     edu: [
       {

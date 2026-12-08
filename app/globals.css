@@ -404,6 +404,8 @@ a.pub-title-link:hover .pub-title { color: var(--accent); }
   line-height: 1.65;
 }
 .pub-authors .me { color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--accent); }
+.pub-authors sup { color: var(--accent); font-size: 0.72em; }
+.pub-author-note { color: var(--ink-3); font-size: 0.78rem; white-space: nowrap; }
 .pub-actions {
   display: flex;
   flex-wrap: wrap;
