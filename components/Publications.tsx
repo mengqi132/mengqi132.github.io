@@ -39,8 +39,11 @@ const CO_FIRST: Record<string, number> = {
 /** Current journal metrics kept separate from standard BibTeX data. */
 const VENUE_METRICS: Record<string, string> = {
   wang2026ultratrace: 'JCR Q1, IF=19.7',
-  jin2026ariadne: 'JCR Q2, IF=3.1',
+  jin2026ariadne: 'JCI Q1, IF=3.1',
 };
+
+/** Entries whose venue already contains the year and needs no repeated suffix. */
+const HIDE_YEAR = new Set(['zhang2026dypsi']);
 
 /** Citation overrides where the displayed venue differs from the BibTeX source. */
 const BIBTEX_OVERRIDES: Record<string, string> = {
@@ -184,6 +187,7 @@ function PubEntry({
     /accept/i.test(pub.note) ? t.statusAccepted
     : /publish/i.test(pub.note) ? t.statusPublished
     : pub.note;
+  const displayYear = HIDE_YEAR.has(pub.key) ? '' : pub.year;
 
   const copyCitation = async () => {
     try {
@@ -206,8 +210,8 @@ function PubEntry({
               {VENUE_METRICS[pub.key] && (
                 <span className="pub-venue-metrics"> ({VENUE_METRICS[pub.key]})</span>
               )}
-              {pub.venue && pub.year ? ' · ' : ''}
-              <span className="pub-venue-year">{pub.year}</span>
+              {pub.venue && displayYear ? ' · ' : ''}
+              <span className="pub-venue-year">{displayYear}</span>
             </span>
           </div>
           <h3>

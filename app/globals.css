@@ -354,11 +354,12 @@ h1, h2, h3 { text-wrap: balance; font-weight: 500; }
 .pub-entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 216px;
-  gap: 34px;
+  gap: 24px;
   padding: 30px 0;
   border-bottom: 1px solid var(--line);
 }
 .pub-main { min-width: 0; }
+.pub-entry h3 { text-wrap: wrap; }
 .pub-venue-line {
   display: flex;
   align-items: center;
