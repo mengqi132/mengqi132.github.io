@@ -33,6 +33,27 @@ const FIGURES: Record<string, string> = {
 /** Number of leading authors sharing first authorship, keyed by bib key. */
 const CO_FIRST: Record<string, number> = {
   wang2026ultratrace: 2,
+  jin2026ariadne: 4,
+};
+
+/** Current journal metrics kept separate from standard BibTeX data. */
+const VENUE_METRICS: Record<string, string> = {
+  wang2026ultratrace: 'JCR Q1, IF=19.7',
+  jin2026ariadne: 'JCR Q2, IF=3.1',
+};
+
+/** Citation overrides where the displayed venue differs from the BibTeX source. */
+const BIBTEX_OVERRIDES: Record<string, string> = {
+  zhang2026dypsi: `@article{zhang2026dypsi,
+  title         = {DyPSI: Dynamic Physics Sensing via Joint Field and Sensor-Trajectory Generation},
+  author        = {Zhang, Yizhou and Chen, Panqi and Cheng, Lei and Zhang, Ting and Li, Jianlong and Shi, Jianfeng and Fang, Shikai},
+  journal       = {arXiv preprint arXiv:2611.06280},
+  year          = {2026},
+  eprint        = {2611.06280},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.06280},
+}`,
 };
 
 type Filter = 'all' | Publication['type'];
@@ -107,13 +128,14 @@ function BibDrawer({ pub, onClose }: { pub: Publication; onClose: () => void }) 
   const { t } = useLang();
   const [copied, setCopied] = useState(false);
   const reduce = useReducedMotion();
+  const bibtex = BIBTEX_OVERRIDES[pub.key] ?? pub.raw;
 
   const copyBib = async () => {
     try {
-      await navigator.clipboard.writeText(pub.raw);
+      await navigator.clipboard.writeText(bibtex);
     } catch {
       const ta = document.createElement('textarea');
-      ta.value = pub.raw;
+      ta.value = bibtex;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
@@ -140,7 +162,7 @@ function BibDrawer({ pub, onClose }: { pub: Publication; onClose: () => void }) 
           {copied ? <IconCheck /> : <IconCopy />}
           {copied ? t.copied : t.copy}
         </button>
-        <pre tabIndex={0}>{pub.raw}</pre>
+        <pre tabIndex={0}>{bibtex}</pre>
       </div>
     </motion.div>
   );
@@ -180,9 +202,12 @@ function PubEntry({
           <div className="pub-venue-line">
             {status && <span className="pub-badge">{status}</span>}
             <span>
-              {pub.venue}
+              <span className="pub-venue-name">{pub.venue}</span>
+              {VENUE_METRICS[pub.key] && (
+                <span className="pub-venue-metrics"> ({VENUE_METRICS[pub.key]})</span>
+              )}
               {pub.venue && pub.year ? ' · ' : ''}
-              {pub.year}
+              <span className="pub-venue-year">{pub.year}</span>
             </span>
           </div>
           <h3>
